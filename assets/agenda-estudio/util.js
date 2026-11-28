@@ -189,6 +189,8 @@ window.AE = window.AE || {};
     const no = tag === "svg" || tag === "use" ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
     Object.entries(atributos || {}).forEach(([k, v]) => {
       if (v === null || v === undefined || v === false) return;
+      // Links e imagens só com endereço seguro: bloqueia javascript:, vbscript: e data: (fora imagens)
+      if (/^(href|src|action|formaction|xlink:href)$/i.test(k) && /^\s*(javascript|vbscript|data):/i.test(String(v)) && !/^\s*data:image\//i.test(String(v))) return;
       if (k === "texto") no.textContent = v;
       else if (k === "class") no.setAttribute("class", v);
       else if (k === "style" && typeof v === "object") Object.entries(v).forEach(([prop, val]) => { if (prop.startsWith("--")) no.style.setProperty(prop, val); else no.style[prop] = val; });

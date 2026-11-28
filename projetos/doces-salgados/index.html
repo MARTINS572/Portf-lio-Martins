@@ -18,6 +18,11 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="../../assets/js/comum.js"></script>
+  <!-- Efeitos do showroom (abertura, títulos, vitrine) -->
+  <link rel="stylesheet" href="../../assets/fx/fx.css">
+  <link rel="stylesheet" href="../../assets/fx/rolagem.css">
+  <script src="fx-config.js"></script>
+  <script src="../../assets/fx/fx-boot.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -177,7 +182,7 @@
         </div>
 
         <!-- Composição: caixa aberta sobre a mesa, vista de cima -->
-        <figure class="mesa" data-foto="doces/hero.jpg" data-alt="Caixa de papel kraft com brigadeiros, beijinhos e docinhos de pistache, vista de cima" data-foto-prioridade>
+        <figure class="mesa" data-foto="doces/hero.webp" data-alt="Mesa de festa com copinhos de creme e frutas vermelhas, limões recheados e biscoitos" data-foto-prioridade>
           <div class="arte mesa__arte" aria-hidden="true">
             <div class="mesa__caixa">
               <svg><use href="#i-brigadeiro"/></svg><svg><use href="#i-beijinho"/></svg><svg><use href="#i-pistache"/></svg><svg><use href="#i-brigadeiro"/></svg>
@@ -189,7 +194,7 @@
             <svg class="mesa__solto mesa__solto--2"><use href="#i-beijinho"/></svg>
             <span class="mesa__etiqueta">Caixa Doce 50<br><b>R$ 119,00</b></span>
           </div>
-          <figcaption>Ilustração · produtos fictícios</figcaption>
+          <figcaption>Foto ilustrativa</figcaption>
         </figure>
       </div>
     </section>
@@ -272,11 +277,13 @@
 
           <div class="abas" role="tablist" aria-label="Partes do cardápio">
             <button class="aba" type="button" role="tab" id="aba-doces" aria-controls="painel-doces" aria-selected="true">Doces</button>
+            <button class="aba" type="button" role="tab" id="aba-sobremesas" aria-controls="painel-sobremesas" aria-selected="false" tabindex="-1">Sobremesas</button>
             <button class="aba" type="button" role="tab" id="aba-salgados" aria-controls="painel-salgados" aria-selected="false" tabindex="-1">Salgados</button>
             <button class="aba" type="button" role="tab" id="aba-caixas" aria-controls="painel-caixas" aria-selected="false" tabindex="-1">Caixas<span class="aba__extra"> para eventos</span></button>
           </div>
 
           <div class="painel" role="tabpanel" id="painel-doces" aria-labelledby="aba-doces" tabindex="0"><ul class="itens" data-categoria="doces"></ul></div>
+          <div class="painel" role="tabpanel" id="painel-sobremesas" aria-labelledby="aba-sobremesas" tabindex="0" hidden><ul class="itens" data-categoria="sobremesas"></ul></div>
           <div class="painel" role="tabpanel" id="painel-salgados" aria-labelledby="aba-salgados" tabindex="0" hidden><ul class="itens" data-categoria="salgados"></ul></div>
           <div class="painel" role="tabpanel" id="painel-caixas" aria-labelledby="aba-caixas" tabindex="0" hidden><ul class="itens" data-categoria="caixas"></ul></div>
         </div>
@@ -440,5 +447,7 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="../../assets/fx/fx.js" defer></script>
+  <script src="../../assets/fx/rolagem.js" defer></script>
 </body>
 </html>

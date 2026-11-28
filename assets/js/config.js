@@ -3,20 +3,29 @@
  * ---------------------------------------------------------------
  * Tudo o que muda com frequência fica aqui: WhatsApp, mensagens e projetos.
  *
- * Projetos (lista "projects"):
- *   - links: botões do card. Cada um com { label, url }. Use caminhos do próprio
+ * Projetos (lista "projects"), na ordem em que aparecem na vitrine:
+ *   - name / category: nome grande no palco e categoria acima dele.
+ *   - group: "sites" ou "sistemas" (as abas ao lado das miniaturas).
+ *   - stage: cor de fundo do palco quando o projeto está selecionado (#RRGGBB).
+ *     Use tons claros: o texto do palco é escuro. Sem "stage", a cor é
+ *     calculada a partir de mockup.colors.accent.
+ *   - preview: captura real da demonstração (imagem 800x500 em assets/img/previas/).
+ *   - estudio: foto de estúdio (notebook + celular com a demo, fundo transparente)
+ *     em assets/img/estudio/. A versão pequena termina em "-p.webp".
+ *   - celular: tela do celular (primeira dobra), usada se faltar a de rolagem.
+ *   - rolagem: tela comprida do celular (assets/img/rolagem/) que desce no celular do topo.
+ *   - fotos: fotos reais usadas dentro da demo, mostradas abaixo da descrição
+ *     (a miniatura é o mesmo arquivo terminado em "-p.webp").
+ *   - links: botões do projeto. Cada um com { label, url }. Use caminhos do próprio
  *     site (ex.: "projetos/autoprime/index.html") ou endereços https://.
  *   - status: "preparing" mostra "Em preparação" e nenhum botão.
- *     "published" mostra "Demonstração no ar" e os botões, mas só depois de
- *     conferir que o endereço responde: se a pasta da demo sumir do site, o card
- *     volta sozinho para "Em preparação" (sem botão quebrado).
+ *     "published" mostra os botões, mas só depois de conferir que o endereço
+ *     responde: se a pasta da demo sumir do site, o projeto volta sozinho para
+ *     "Em preparação" (sem botão quebrado).
  *   - demo: true mostra a etiqueta "Demonstração" (empresa fictícia).
  *     Use false apenas para cliente real, com autorização dele.
- *   - note: aviso exibido no card (ex.: demonstração local, sem servidor).
- *   - preview: captura real da demonstração (imagem 800x500 em assets/img/previas/).
- *     Para gerar de novo: python tools/capturar-previas.py (veja o README).
- *   - mockup: capa desenhada usada quando não há "preview" e para as cores do card.
- *     Variantes: hero, catalog, calendar, pipeline, table. Cores no formato #RRGGBB.
+ *   - note: aviso exibido abaixo da descrição (ex.: demonstração local).
+ *   - mockup: usado só para a cor de reserva e para projetos sem "preview".
  */
 window.SITE_CONFIG = {
   brand: "Martins | Criação de Sites",
@@ -32,7 +41,7 @@ window.SITE_CONFIG = {
     }
   },
 
-  // Grupos usados pelos filtros. Cada projeto precisa ter "group" igual a uma destas chaves.
+  // Grupos usados nas abas da vitrine. Cada projeto precisa ter "group" igual a uma destas chaves.
   groups: {
     sites: "Sites",
     sistemas: "Sistemas"
@@ -41,7 +50,21 @@ window.SITE_CONFIG = {
   projects: [
     {
       id: "autoprime",
+      fotos: [
+        { src: "assets/images/autoprime/hero.webp", legenda: "Fachada com um sedã preto ao entardecer" },
+        { src: "assets/images/autoprime/servico-preventiva.webp", legenda: "Mecânico na revisão do motor" },
+        { src: "assets/images/autoprime/servico-diagnostico.webp", legenda: "Carro no box com o capô aberto" },
+        { src: "assets/images/autoprime/sobre.webp", legenda: "Mecânico com chave catraca" },
+        { src: "assets/images/autoprime/galeria-5.webp", legenda: "Painel de ferramentas" },
+        { src: "assets/images/autoprime/servico-freios.webp", legenda: "Suspensão vista por baixo" },
+        { src: "assets/images/autoprime/servico-oleo.webp", legenda: "Conferência do nível do óleo" },
+        { src: "assets/images/autoprime/servico-mecanica.webp", legenda: "Montagem do cabeçote na bancada" }
+      ],
       preview: "assets/img/previas/autoprime.webp",
+      estudio: "assets/img/estudio/autoprime.webp",
+      celular: "assets/img/celular/autoprime.webp",
+      rolagem: "assets/img/rolagem/autoprime.webp",
+      stage: "#F0B04F",
       name: "AutoPrime",
       group: "sites",
       category: "Centro automotivo",
@@ -57,7 +80,21 @@ window.SITE_CONFIG = {
     },
     {
       id: "black-copper",
+      fotos: [
+        { src: "assets/images/black-copper/hero.webp", legenda: "Cadeira de couro preto e luz âmbar" },
+        { src: "assets/images/black-copper/cadeiras.webp", legenda: "Cadeiras clássicas de barbeiro" },
+        { src: "assets/images/black-copper/salao.webp", legenda: "Bancada e cadeira do salão" },
+        { src: "assets/images/black-copper/espelho-luz.webp", legenda: "Espelhos com luz quente" },
+        { src: "assets/images/black-copper/prateleira.webp", legenda: "Prateleira de produtos" },
+        { src: "assets/images/black-copper/navalhas.webp", legenda: "Navalhas, pincel e cuba de espuma" },
+        { src: "assets/images/black-copper/pentes.webp", legenda: "Pentes de altura da máquina" },
+        { src: "assets/images/black-copper/fachada.webp", legenda: "Poste listrado na entrada" }
+      ],
       preview: "assets/img/previas/black-copper.webp",
+      estudio: "assets/img/estudio/black-copper.webp",
+      celular: "assets/img/celular/black-copper.webp",
+      rolagem: "assets/img/rolagem/black-copper.webp",
+      stage: "#DDA27C",
       name: "Black Copper",
       group: "sites",
       category: "Barbearia",
@@ -76,7 +113,22 @@ window.SITE_CONFIG = {
     },
     {
       id: "violet-studio",
+      fotos: [
+        { src: "assets/images/violet-studio/hero.webp", legenda: "Francesinha amendoada" },
+        { src: "assets/images/violet-studio/francesinha-quadrada.webp", legenda: "Francesinha quadrada" },
+        { src: "assets/images/violet-studio/confete-dourado.webp", legenda: "Confete dourado" },
+        { src: "assets/images/violet-studio/perolas-strass.webp", legenda: "Pérolas e strass" },
+        { src: "assets/images/violet-studio/nude-gel.webp", legenda: "Nude em gel" },
+        { src: "assets/images/violet-studio/vermelho-classico.webp", legenda: "Vermelho clássico" },
+        { src: "assets/images/violet-studio/inicial-na-ponta.webp", legenda: "Inicial na ponta" },
+        { src: "assets/images/violet-studio/nail-art-pincel.webp", legenda: "Detalhe à mão livre" },
+        { src: "assets/images/violet-studio/preparacao.webp", legenda: "Preparação da unha" }
+      ],
       preview: "assets/img/previas/violet-studio.webp",
+      estudio: "assets/img/estudio/violet-studio.webp",
+      celular: "assets/img/celular/violet-studio.webp",
+      rolagem: "assets/img/rolagem/violet-studio.webp",
+      stage: "#C6B2FF",
       name: "Violet Studio",
       group: "sites",
       category: "Estúdio de unhas",
@@ -95,7 +147,18 @@ window.SITE_CONFIG = {
     },
     {
       id: "solado",
+      fotos: [
+        { src: "assets/images/tenis/hero.webp", legenda: "Tênis de cano alto rosa no asfalto" },
+        { src: "assets/images/tenis/rua-colorido.webp", legenda: "Tênis de corrida colorido" },
+        { src: "assets/images/tenis/rua-azul.webp", legenda: "Tênis azul de couro" },
+        { src: "assets/images/tenis/rua-branco.webp", legenda: "Tênis branco de cano baixo" },
+        { src: "assets/images/tenis/rua-vermelho.webp", legenda: "Tênis vermelhos na parede" }
+      ],
       preview: "assets/img/previas/solado.webp",
+      estudio: "assets/img/estudio/solado.webp",
+      celular: "assets/img/celular/solado.webp",
+      rolagem: "assets/img/rolagem/solado.webp",
+      stage: "#C9EC5C",
       name: "Solado",
       group: "sites",
       category: "Loja de tênis",
@@ -111,7 +174,20 @@ window.SITE_CONFIG = {
     },
     {
       id: "avesso",
+      fotos: [
+        { src: "assets/images/moda/hero.webp", legenda: "Calça jeans, camiseta branca e bota de camurça" },
+        { src: "assets/images/moda/look-rosa.webp", legenda: "Camiseta rosa queimado" },
+        { src: "assets/images/moda/look-linho.webp", legenda: "Camisas e calças de linho" },
+        { src: "assets/images/moda/look-caramelo.webp", legenda: "Casaco caramelo e bolsa de couro" },
+        { src: "assets/images/moda/look-couro.webp", legenda: "Jaquetas de couro e camurça" },
+        { src: "assets/images/moda/look-inverno.webp", legenda: "Jaquetas acolchoadas" },
+        { src: "assets/images/moda/look-verao.webp", legenda: "Vestido de linho rosé" }
+      ],
       preview: "assets/img/previas/avesso.webp",
+      estudio: "assets/img/estudio/avesso.webp",
+      celular: "assets/img/celular/avesso.webp",
+      rolagem: "assets/img/rolagem/avesso.webp",
+      stage: "#E0D2BC",
       name: "Avesso",
       group: "sites",
       category: "Moda urbana",
@@ -127,7 +203,21 @@ window.SITE_CONFIG = {
     },
     {
       id: "ponto",
+      fotos: [
+        { src: "assets/images/doces/hero.webp", legenda: "Mesa de festa com copinhos, limões recheados e biscoitos" },
+        { src: "assets/images/doces/panna-cotta.webp", legenda: "Panna cotta de frutas vermelhas" },
+        { src: "assets/images/doces/pave-canela.webp", legenda: "Pavê de canela no copo" },
+        { src: "assets/images/doces/semifreddo.webp", legenda: "Semifreddo de pistache e damasco" },
+        { src: "assets/images/doces/trio-mousses.webp", legenda: "Trio de mousses" },
+        { src: "assets/images/doces/potes.webp", legenda: "Potes de sobremesa sortidos" },
+        { src: "assets/images/doces/rocambole.webp", legenda: "Rocambole de chocolate com chantilly" },
+        { src: "assets/images/doces/baklava.webp", legenda: "Baklava de pistache" }
+      ],
       preview: "assets/img/previas/ponto.webp",
+      estudio: "assets/img/estudio/ponto.webp",
+      celular: "assets/img/celular/ponto.webp",
+      rolagem: "assets/img/rolagem/ponto.webp",
+      stage: "#F4AE8C",
       name: "Ponto",
       group: "sites",
       category: "Doces e salgados",
@@ -144,6 +234,10 @@ window.SITE_CONFIG = {
     {
       id: "agendapro",
       preview: "assets/img/previas/agendapro.webp",
+      estudio: "assets/img/estudio/agendapro.webp",
+      celular: "assets/img/celular/agendapro.webp",
+      rolagem: "assets/img/rolagem/agendapro.webp",
+      stage: "#B8A8FF",
       name: "AgendaPro",
       group: "sistemas",
       category: "Sistema de agendamento",
@@ -161,6 +255,10 @@ window.SITE_CONFIG = {
     {
       id: "nexora-crm",
       preview: "assets/img/previas/nexora-crm.webp",
+      estudio: "assets/img/estudio/nexora-crm.webp",
+      celular: "assets/img/celular/nexora-crm.webp",
+      rolagem: "assets/img/rolagem/nexora-crm.webp",
+      stage: "#8EDCBB",
       name: "Nexora CRM",
       tagline: "Gestão de clientes e oportunidades comerciais",
       group: "sistemas",
@@ -179,6 +277,10 @@ window.SITE_CONFIG = {
     {
       id: "nexora-stock",
       preview: "assets/img/previas/nexora-stock.webp",
+      estudio: "assets/img/estudio/nexora-stock.webp",
+      celular: "assets/img/celular/nexora-stock.webp",
+      rolagem: "assets/img/rolagem/nexora-stock.webp",
+      stage: "#8FD9E6",
       name: "Nexora Stock",
       tagline: "Controle de estoque",
       group: "sistemas",
@@ -197,6 +299,10 @@ window.SITE_CONFIG = {
     {
       id: "nexora-booking",
       preview: "assets/img/previas/nexora-booking.webp",
+      estudio: "assets/img/estudio/nexora-booking.webp",
+      celular: "assets/img/celular/nexora-booking.webp",
+      rolagem: "assets/img/rolagem/nexora-booking.webp",
+      stage: "#A9C0FF",
       name: "Nexora Booking",
       tagline: "Agendamento online e gestão de horários",
       group: "sistemas",
@@ -218,6 +324,10 @@ window.SITE_CONFIG = {
     {
       id: "nexora-auto",
       preview: "assets/img/previas/nexora-auto.webp",
+      estudio: "assets/img/estudio/nexora-auto.webp",
+      celular: "assets/img/celular/nexora-auto.webp",
+      rolagem: "assets/img/rolagem/nexora-auto.webp",
+      stage: "#ECBD72",
       name: "Nexora Auto",
       tagline: "Ordens de serviço, orçamentos, peças e financeiro da oficina",
       group: "sistemas",

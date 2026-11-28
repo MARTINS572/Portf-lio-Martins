@@ -1,0 +1,121 @@
+PORTFÓLIO MARTINS — SITE COMPLETO (PORTFÓLIO + 11 DEMONSTRAÇÕES)
+=================================================================
+
+COMO COLOCAR NO AR
+1. Faça uma cópia de segurança da pasta atual do projeto.
+2. Extraia este .zip na pasta principal do projeto e aceite substituir os arquivos
+   (inclusive a pasta "projetos/").
+3. Abra o index.html com o Live Server e confira. Depois, commit e push no GitHub:
+   o Netlify publica sozinho. Não há etapa de build nem nada para instalar.
+4. Importante: os arquivos "_headers", "404.html", "robots.txt" e "site.webmanifest"
+   precisam ficar na pasta principal (junto do index.html). O "_headers" é lido pelo
+   Netlify e liga as proteções de segurança do site.
+
+O QUE TEM NESTE PACOTE
+- index.html ............ o portfólio
+- privacidade.html ...... política de privacidade (LGPD) do portfólio
+- 404.html .............. página para endereços que não existem
+- _headers .............. cabeçalhos de segurança e cache para o Netlify
+- robots.txt, site.webmanifest ... buscadores e ícone na tela inicial do celular
+- assets/
+    css/portfolio.css ......... visual do portfólio (temas claro e escuro)
+    js/boot.js ................ tema, abertura e fonte antes da página aparecer
+    js/config.js .............. projetos, WhatsApp e textos da vitrine
+    js/portfolio.js ........... comportamento do portfólio
+    fx/ ....................... efeitos dos vídeos (fx.*) e rolagem (rolagem.*)
+    images/ ................... fotos das demos + FOTOS.md (qual imagem está onde)
+    img/ ...................... capturas, polaroides, telas do celular, ícones e
+                                compartilhar.jpg (prévia do link no WhatsApp)
+- projetos/ ............. as 11 demonstrações
+
+TEMA CLARO E ESCURO
+- Botão com lua/sol no cabeçalho. Na primeira visita o site segue o tema do aparelho;
+  depois de escolher, ele lembra a escolha. A troca abre um círculo a partir do botão.
+- Cores no topo de assets/css/portfolio.css (bloco ":root" = claro, bloco
+  ":root[data-tema="escuro"]" = escuro). A vitrine de projetos fica sempre clara,
+  porque o fundo dela muda com a cor de cada projeto.
+
+ANIMAÇÕES (mistura dos dois vídeos)
+- Do vídeo da Porsche: abertura com o nome digitado, faixas roxas, títulos que digitam
+  e embaralham, vitrine que troca a cor e "dirige" o projeto, final escuro com o nome
+  gigante em degradê.
+- Do vídeo do coco: celular do topo passando os projetos como histórias (cada tela
+  desce sozinha), selos girando em volta do celular que seguem o mouse e se espalham
+  ao rolar, título "PORT ▪ FÓLIO" que se abre, polaroides que se juntam, faixa roxa
+  com borda ondulada e palavra que troca, gomos no topo do contato e do final das demos.
+- Cena "por dentro do site" (logo depois do topo, do terceiro vídeo do coco): a tela
+  gruda enquanto você rola. Um computador mostra a demo da Violet; o site sai da tela e
+  voa, uma luz roxa acende lá dentro e as moedas (6 sites, 5 sistemas, celular
+  primeiro, orçamento pelo WhatsApp) saem; o site volta, a tela pisca, racha, o
+  computador se abre ao meio e o celular com a mesma demo sai de dentro. No fim, uma
+  onda roxa sobe e emenda na faixa roxa da frase. Rolando para cima, a cena volta.
+  Nos navegadores que já sabem fazer isso (Chrome, Edge e a maioria dos Android) quem
+  faz é o próprio CSS; nos outros, um script pequeno informa o quanto já rolou. Com
+  "reduzir movimento" ou sem JavaScript, a cena aparece parada e completa.
+  Imagens: assets/img/cena/computador.webp (o computador, com fundo transparente) e
+  computador-tela.webp (a tela). Para trocar a demo do celular: index.html, procure
+  "assets/img/rolagem/violet-studio.webp".
+- Abertura nova: depois de digitar o nome, a tela sobe como uma cortina com a faixa roxa.
+- Botões: preenchimento que nasce de onde o mouse entra, seta que troca, leve "ímã"
+  no mouse e onda no clique. Tudo some com "reduzir movimento" ligado no aparelho.
+- Onde o navegador não tem animação guiada pela rolagem, os elementos entram uma vez
+  quando aparecem. Nada fica escondido sem JavaScript.
+
+MAIS LEVE
+- A página inicial abre com cerca de metade do peso de antes: as fotos de estúdio
+  têm versão menor para o celular, só o projeto atual e os vizinhos são baixados,
+  o celular do topo carrega uma tela por vez e as fotos das demos foram redimensionadas
+  para o tamanho em que aparecem.
+- Animações pausam quando saem da tela ou quando a aba fica escondida.
+
+ROLAGEM LEVE NO CELULAR
+- O portfólio não mede mais a página a cada quadro de rolagem: a posição das seções
+  é medida só quando o tamanho da página muda, e a barra de progresso anda sozinha
+  pelo CSS. Nas demos, o cabeçalho usa um marcador invisível no topo.
+- Títulos que digitam letra por letra: quando terminam, as letras deixam de ser
+  animadas (antes cada letra ficava como uma camada separada na placa de vídeo,
+  mais de 100 por página, o que travava o celular).
+- Em telas de toque não há desfoque atrás do cabeçalho (fundo quase sólido) nem
+  desfoque nas letras e trocas de imagem: os movimentos continuam, só sem o borrão.
+- A cor do cabeçalho muda só nele, e não na página inteira.
+- Modo leve automático em celular e tablet (e com economia de dados ligada): os
+  elementos entram uma vez quando aparecem, em vez de ficarem presos à rolagem; os
+  selos do topo, as ondas e os ícones da faixa roxa ficam parados; sombras mais
+  simples; e a foto do notebook na vitrine vem na versão de 960 px. A cena do
+  computador só é calculada quando está perto da tela. No computador continua tudo.
+- Medido simulando um celular 6x mais lento: os engasgos de mais de 100 ms na
+  rolagem do portfólio sumiram e o JavaScript durante a rolagem caiu cerca de 75%.
+
+SEGURANÇA
+- Content-Security-Policy no _headers: a página só roda scripts do próprio site
+  (nenhum script escrito dentro do HTML), só carrega fontes do Google Fonts e só abre
+  mapas do Google. Também bloqueia o site de ser colocado dentro de outro site.
+- Outros cabeçalhos: nosniff, Referrer-Policy, Permissions-Policy (câmera, microfone e
+  localização desligados) e HTTPS obrigatório.
+- Links e imagens criados pelos sistemas recusam endereços "javascript:" e similares;
+  links que abrem outra aba não dão acesso à página de origem.
+- O formulário limpa caracteres invisíveis antes de montar a mensagem do WhatsApp.
+- Se um dia usar um serviço externo novo (vídeo do YouTube, formulário de terceiros),
+  o endereço dele precisa ser liberado na linha Content-Security-Policy do _headers.
+
+QUANDO O ENDEREÇO DEFINITIVO EXISTIR
+- No index.html, troque o conteúdo de og:image por o endereço completo, por exemplo
+  https://SEU-ENDERECO/assets/img/compartilhar.jpg (o WhatsApp só mostra a prévia com
+  endereço completo) e acrescente <link rel="canonical" href="https://SEU-ENDERECO/">.
+- No robots.txt, tire o # da linha Sitemap e crie um sitemap.xml com o endereço.
+
+FOTOS (detalhes em assets/images/FOTOS.md)
+- Todas são ilustrativas e cada página avisa isso perto delas.
+- AutoPrime: topo, 6 serviços, Sobre e galeria com imagens. Black Copper e Violet:
+  topo e galerias só com imagens; serviços da Violet com fotos (menos pedicure).
+- Continuam desenhados, por falta de foto do tema: produtos da Solado (as fotos de tênis
+  têm logo de outra marca), produtos da Avesso, cardápio de docinhos e salgados da
+  Ponto, pedicure da Violet e o guia de sinais do carro da AutoPrime (é um diagrama).
+
+SISTEMAS
+- AgendaPro, Nexora CRM, Stock, Booking e Auto e os painéis da Black Copper e da
+  Violet funcionam de verdade, mas guardam os dados só no navegador de quem usa
+  (localStorage). Não há servidor nem banco de dados: outra pessoa, ou outro aparelho,
+  não vê o que foi cadastrado. Isso está avisado dentro de cada demo.
+- Os formulários das demos montam a mensagem do WhatsApp. Nas demos sem número
+  configurado, a mensagem aparece numa janela de revisão em vez de abrir o WhatsApp.

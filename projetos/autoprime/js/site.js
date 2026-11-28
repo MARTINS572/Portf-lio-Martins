@@ -22,6 +22,8 @@
     const no = document.createElement(tag);
     Object.entries(atributos || {}).forEach(([chave, valor]) => {
       if (valor == null || valor === false) return;
+      // Links e imagens só com endereço seguro: bloqueia javascript:, vbscript: e data: (fora imagens)
+      if (/^(href|src|action|formaction|xlink:href)$/i.test(chave) && /^\s*(javascript|vbscript|data):/i.test(String(valor)) && !/^\s*data:image\//i.test(String(valor))) return;
       if (chave === "texto") no.textContent = valor;
       else if (chave === "classe") no.className = valor;
       else no.setAttribute(chave, valor === true ? "" : valor);
@@ -178,24 +180,42 @@
       if (!item) return;
       const arquivo = typeof item === "string" ? item : item.arquivo;
       const caminho = `${fotos.pasta || ""}${arquivo}`;
-      const teste = new Image();
-      teste.decoding = "async";
-      teste.addEventListener("error", () => console.warn(`Foto não encontrada: ${caminho} (a ilustração continua no lugar)`));
-      teste.addEventListener("load", () => {
-        const alt = (typeof item === "object" && item.alt) || "";
-        if (alvo.tagName === "IMG") {
-          alvo.src = caminho;
-          alvo.alt = alt || alvo.alt.replace(/^Ilustração (de |do |da )?/i, "Foto: ");
-          alvo.classList.add("e-foto");
-        } else {
-          teste.className = "palco__foto";
-          teste.alt = alt || alvo.dataset.alt || "";
-          alvo.append(teste);
+      const alt = (typeof item === "object" && item.alt) || "";
+      const rotulo = fotos.rotulo || "Imagem ilustrativa";
+      const avisar = () => console.warn(`Imagem não encontrada: ${caminho} (a ilustração continua no lugar)`);
+      if (alvo.tagName === "IMG") {
+        // Troca direto no <img>: o navegador respeita o loading="lazy" e só baixa
+        // a imagem quando ela está chegando na tela. Se falhar, volta a ilustração.
+        const original = { src: alvo.getAttribute("src"), alt: alvo.alt };
+        alvo.addEventListener("error", function voltar() {
+          alvo.removeEventListener("error", voltar);
+          alvo.src = original.src;
+          alvo.alt = original.alt;
+          alvo.classList.remove("e-foto");
+          avisar();
+        });
+        alvo.src = caminho;
+        alvo.alt = alt || alvo.alt.replace(/^Ilustração (de |do |da )?/i, "");
+        alvo.classList.add("e-foto");
+        const selo = alvo.closest("figure") && alvo.closest("figure").querySelector(".selo-imagem");
+        if (selo) selo.textContent = rotulo;
+      } else {
+        // Palco do topo: a imagem entra por cima do desenho do carro
+        const foto = new Image();
+        foto.decoding = "async";
+        foto.fetchPriority = "high";
+        foto.className = "palco__foto";
+        foto.alt = alt || alvo.dataset.alt || "";
+        foto.addEventListener("error", avisar);
+        foto.addEventListener("load", () => {
           alvo.classList.add("tem-foto");
-          $$(".palco__carro, .palco__reflexo, .palco__legenda", alvo).forEach((n) => n.setAttribute("hidden", ""));
-        }
-      });
-      teste.src = caminho;
+          $$(".palco__carro, .palco__reflexo", alvo).forEach((n) => n.setAttribute("hidden", ""));
+          const leg = $(".palco__legenda", alvo);
+          if (leg) leg.textContent = rotulo;
+        });
+        foto.src = caminho;
+        alvo.append(foto);
+      }
     });
   }
 

@@ -499,3 +499,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Celular/tablet: sem desfoque atrás da barra (pesa na rolagem); fundo quase sólido */
+@media (hover: none), (pointer: coarse) {
+  .topo { background: color-mix(in srgb, var(--fundo) 97%, transparent); }
+}

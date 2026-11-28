@@ -66,28 +66,30 @@ window.AUTOPRIME_CONFIG = {
     duvida: "Olá, {nome}! Vim pelo site e gostaria de tirar uma dúvida.",
   },
 
-  // Fotos reais: coloque os arquivos na pasta abaixo, com estes nomes, e
-  // mude "usar" para true. Se um arquivo não existir, a ilustração continua
-  // no lugar (e o Console do navegador avisa qual arquivo faltou).
+  // Imagens: ficam na pasta abaixo, com estes nomes ("usar": true liga).
+  // São imagens ilustrativas: numa oficina real, troque pelas fotos do
+  // próprio espaço (mesmo nome de arquivo). Se um arquivo não existir, a
+  // ilustração continua no lugar e o Console avisa qual faltou.
   fotos: {
-    usar: false,
+    usar: true,
+    rotulo: "Imagem ilustrativa",
     pasta: "../../assets/images/autoprime/",
     arquivos: {
-      "hero": "hero.webp",
-      "servico-preventiva": "servico-preventiva.webp",
-      "servico-diagnostico": "servico-diagnostico.webp",
-      "servico-freios": "servico-freios.webp",
-      "servico-oleo": "servico-oleo.webp",
-      "servico-arrefecimento": "servico-arrefecimento.webp",
-      "servico-mecanica": "servico-mecanica.webp",
-      "sobre": "sobre.webp",
-      "galeria-1": "galeria-1.webp",
-      "galeria-2": "galeria-2.webp",
-      "galeria-3": "galeria-3.webp",
-      "galeria-4": "galeria-4.webp",
-      "galeria-5": "galeria-5.webp",
-      "galeria-6": "galeria-6.webp",
-      "galeria-7": "galeria-7.webp",
+      "hero": { arquivo: "hero.webp", alt: "Fachada do centro automotivo ao entardecer, com um sedã preto estacionado na frente" },
+      "servico-preventiva": { arquivo: "servico-preventiva.webp", alt: "Mecânico de uniforme preto trabalhando no motor de um carro, com o painel de serviços ao fundo" },
+      "servico-diagnostico": { arquivo: "servico-diagnostico.webp", alt: "Sedã com o capô aberto e capa protetora no para-lama, no box de atendimento" },
+      "servico-freios": { arquivo: "servico-freios.webp", alt: "Mão de mecânico conferindo peças da suspensão por baixo do carro, no elevador" },
+      "servico-oleo": { arquivo: "servico-oleo.webp", alt: "Mecânico conferindo a vareta de nível do óleo com o capô aberto" },
+      "servico-arrefecimento": { arquivo: "servico-arrefecimento.webp", alt: "Mãos de mecânico trabalhando ao lado do reservatório de água do motor" },
+      "servico-mecanica": { arquivo: "servico-mecanica.webp", alt: "Mecânico de macacão azul montando o cabeçote de um motor na bancada" },
+      "sobre": { arquivo: "sobre.webp", alt: "Mecânico de luvas apertando uma peça do motor com chave catraca" },
+      "galeria-1": { arquivo: "galeria-1.webp", alt: "Fachada do centro automotivo com o sedã preto na frente" },
+      "galeria-2": { arquivo: "galeria-2.webp", alt: "Motor visto de perto, com a tampa e os dutos de ar" },
+      "galeria-3": { arquivo: "galeria-3.webp", alt: "Mecânico debruçado sobre o motor durante uma revisão" },
+      "galeria-4": { arquivo: "galeria-4.webp", alt: "Box de manutenção com o carro de capô aberto e outro no elevador ao fundo" },
+      "galeria-5": { arquivo: "galeria-5.webp", alt: "Painel de ferramentas com chaves organizadas por tamanho e gaveteiro" },
+      "galeria-6": { arquivo: "galeria-6.webp", alt: "Vista de baixo do carro no elevador, com a suspensão e o câmbio" },
+      "galeria-7": { arquivo: "galeria-7.webp", alt: "Mecânico com chave de soquete e ferramentas apoiadas no para-choque" },
     },
   },
 };

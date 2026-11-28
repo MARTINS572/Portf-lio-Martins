@@ -189,6 +189,19 @@
   function prepararCabecalho() {
     const cabecalho = document.querySelector("[data-header]");
     if (!cabecalho) return;
+    // Um marcador invisível no topo avisa quando a página saiu do início:
+    // nada roda a cada quadro de rolagem (mais leve no celular).
+    if ("IntersectionObserver" in window) {
+      const marcador = document.createElement("div");
+      marcador.setAttribute("aria-hidden", "true");
+      marcador.style.cssText = "position:absolute;top:0;left:0;width:1px;height:10px;pointer-events:none;visibility:hidden";
+      document.body.prepend(marcador);
+      new IntersectionObserver((itens) => {
+        const item = itens[itens.length - 1];
+        cabecalho.classList.toggle("is-scrolled", !item.isIntersecting);
+      }).observe(marcador);
+      return;
+    }
     let agendado = false;
     const atualizar = () => {
       cabecalho.classList.toggle("is-scrolled", window.scrollY > 10);
@@ -205,6 +218,8 @@
      o conteúdo continua visível. */
   function prepararRevelar() {
     if (reduzirMovimento.matches || !("IntersectionObserver" in window)) return;
+    // Páginas com a rolagem cinematográfica (assets/fx/rolagem.js) usam o efeito de lá
+    if (document.documentElement.classList.contains("fx-rolar")) return;
     const observador = new IntersectionObserver((entradas, obs) => {
       entradas.forEach((entrada) => {
         if (entrada.isIntersecting) {

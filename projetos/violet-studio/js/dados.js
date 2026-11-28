@@ -112,20 +112,20 @@ window.VIOLET = (function () {
     return AE.exemplos.gerar(d, { semente: 2026, clientes: CLIENTES_EXEMPLO, intensidade: 0.55 });
   }
 
-  /* ---------- Galeria (ilustrações; cada item pode ganhar uma foto real) ----------
-     "foto": nome do arquivo em assets/images/violet-studio/ (só aparece se
-     usarFotos estiver ligado em site.js e o arquivo existir). */
+    /* ---------- Galeria (fotos ilustrativas) ----------
+     "foto": arquivo em assets/images/violet-studio/ (null = mostra a ilustração).
+     "cor": fundo da vitrine quando o item está em cena. Num estúdio real,
+     troque pelas fotos dos trabalhos da equipe, com autorização das clientes. */
   const GALERIA = [
-    { id: "g1", categoria: "Minimalistas", titulo: "Linha única", legenda: "Base nude com um traço fino em grafite, unha amendoada.", arte: "linha", foto: "galeria-1.jpg", tamanho: "alta" },
-    { id: "g2", categoria: "Francesinhas", titulo: "Francesinha invertida", legenda: "Meia-lua na base, em roxo, sobre base leitosa.", arte: "francesa-invertida", foto: "galeria-2.jpg", destaqueCelular: true },
-    { id: "g3", categoria: "Nail art", titulo: "Constelação", legenda: "Pontos prateados sobre preto brilho, à mão livre.", arte: "constelacao", foto: "galeria-3.jpg", tamanho: "larga" },
-    { id: "g4", categoria: "Gel", titulo: "Violeta profundo", legenda: "Gel em roxo escuro com acabamento espelhado.", arte: "violeta", foto: "galeria-4.jpg" },
-    { id: "g5", categoria: "Formatos", titulo: "Quatro formatos", legenda: "Quadrado, oval, amendoado e bailarina, lado a lado.", arte: "formatos", foto: "galeria-5.jpg", tamanho: "larga" },
-    { id: "g6", categoria: "Nail art", titulo: "Geométrico", legenda: "Blocos de cor em preto, branco e lilás, divididos por linhas finas.", arte: "geometrico", foto: "galeria-6.jpg" },
-    { id: "g7", categoria: "Francesinhas", titulo: "Francesinha clássica", legenda: "Ponta branca fina sobre base leitosa.", arte: "francesa", foto: "galeria-7.jpg", tamanho: "alta" },
-    { id: "g8", categoria: "Gel", titulo: "Cromado lilás", legenda: "Pó cromado sobre gel claro, em unha curta.", arte: "cromado", foto: "galeria-8.jpg" },
-    { id: "g9", categoria: "Minimalistas", titulo: "Ponto e espaço", legenda: "Um ponto preto na base de cada unha, sobre branco gelo.", arte: "ponto", foto: "galeria-9.jpg" },
-    { id: "g10", categoria: "Decorações", titulo: "Detalhe em pedraria", legenda: "Uma pedra pequena na base, sobre esmaltação em gel lilás.", arte: "pedraria", foto: "galeria-10.jpg", tamanho: "larga" },
+    { id: "g1", categoria: "Francesinhas", titulo: "Francesinha quadrada", legenda: "Ponta branca reta sobre base rosada, no formato quadrado.", arte: "francesa", foto: "francesinha-quadrada.webp", cor: "#F2D3D6", tamanho: "alta" },
+    { id: "g2", categoria: "Decorações", titulo: "Confete dourado", legenda: "Base nude leitosa com pontinhos dourados em duas unhas.", arte: "ponto", foto: "confete-dourado.webp", cor: "#EADFD3", destaqueCelular: true },
+    { id: "g3", categoria: "Decorações", titulo: "Pérolas e strass", legenda: "Pérolas e pedrinhas aplicadas uma a uma sobre gel transparente.", arte: "pedraria", foto: "perolas-strass.webp", cor: "#D9D2EA", tamanho: "larga" },
+    { id: "g4", categoria: "Cor e gel", titulo: "Nude em gel", legenda: "Gel nude rosado em unha quadrada curta, com brilho de espelho.", arte: "cromado", foto: "nude-gel.webp", cor: "#ECE4F1" },
+    { id: "g5", categoria: "Francesinhas", titulo: "Amendoada longa", legenda: "Francesinha em unha amendoada longa, com acabamento brilhante.", arte: "formatos", foto: "amendoada.webp", cor: "#E6DCEF", tamanho: "larga" },
+    { id: "g6", categoria: "Cor e gel", titulo: "Vermelho clássico", legenda: "Esmaltação vermelha em gel, em unha curta e arredondada.", arte: "violeta", foto: "vermelho-classico.webp", cor: "#F4D6D6" },
+    { id: "g7", categoria: "Francesinhas", titulo: "Inicial na ponta", legenda: "Francesinha com uma letra desenhada à mão livre em uma das unhas.", arte: "linha", foto: "inicial-na-ponta.webp", cor: "#D6DAEE", tamanho: "alta" },
+    { id: "g8", categoria: "No estúdio", titulo: "Detalhe à mão livre", legenda: "Pincel fino para os desenhos, com luvas durante todo o atendimento.", arte: "constelacao", foto: "nail-art-pincel.webp", cor: "#EAD9F0" },
+    { id: "g9", categoria: "No estúdio", titulo: "Preparação da unha", legenda: "Lixamento sobre a mesa com coletor de pó, antes da esmaltação.", arte: "geometrico", foto: "preparacao.webp", cor: "#E8E4EE" },
   ];
 
   return { CHAVE, semente, GALERIA };

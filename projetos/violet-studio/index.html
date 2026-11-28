@@ -16,6 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Figtree:ital,wght@0,400..700;1,400&display=swap">
   <script src="../../assets/js/comum.js"></script>
+  <!-- Efeitos do showroom (abertura, títulos, vitrine) -->
+  <link rel="stylesheet" href="../../assets/fx/fx.css">
+  <link rel="stylesheet" href="../../assets/fx/rolagem.css">
+  <script src="fx-config.js"></script>
+  <script src="../../assets/fx/fx-boot.js"></script>
   <link rel="stylesheet" href="../../assets/agenda-estudio/agendar.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -101,7 +106,7 @@
           <div><dt>Reserva</dt><dd>Horários livres calculados na hora</dd></div>
         </dl>
       </div>
-      <figure class="hero__visual" data-foto="hero.jpg" data-foto-prioridade data-alt="Mostruário de unhas do estúdio">
+      <figure class="hero__visual" data-foto="hero.webp" data-foto-prioridade data-alt="Mão com francesinha amendoada e anel solitário, sob luz natural">
         <div class="leque">
           <div class="leque__topo">
             <p class="leque__titulo">No mostruário</p>
@@ -109,7 +114,7 @@
           </div>
           <div class="leque__arte" data-leque></div>
         </div>
-        <figcaption class="hero__legenda">Ilustração feita para a demonstração. Num estúdio real, aqui entra uma foto do trabalho da equipe.</figcaption>
+        <figcaption class="hero__legenda">Foto ilustrativa</figcaption>
       </figure>
     </section>
 
@@ -150,7 +155,7 @@
     <section class="secao galeria" id="galeria" aria-labelledby="galeria-titulo">
       <div class="secao__cabeca">
         <h2 class="secao__titulo" id="galeria-titulo">Galeria</h2>
-        <p class="secao__lead">Um lookbook de formatos e acabamentos. Nesta demonstração as peças são ilustrações; num estúdio real, entram fotos dos trabalhos da própria equipe, com autorização das clientes.</p>
+        <p class="secao__lead">Um lookbook de formatos e acabamentos. Nesta demonstração, as fotos são ilustrativas (não são trabalhos deste estúdio); num estúdio real, entram fotos dos trabalhos da própria equipe, com autorização das clientes.</p>
       </div>
       <div class="filtros" role="group" aria-label="Filtrar a galeria" data-filtro-galeria></div>
       <ul class="galeria__grade" data-galeria></ul>
@@ -300,5 +305,7 @@
   <script src="js/dados.js" defer></script>
   <script src="js/arte.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="../../assets/fx/fx.js" defer></script>
+  <script src="../../assets/fx/rolagem.js" defer></script>
 </body>
 </html>

@@ -3,13 +3,13 @@
    Monta as partes da página que vêm dos dados (serviços, galeria, equipe,
    depoimentos, contato e horários) e liga o agendamento.
 
-   FOTOS: troque usarFotos para true e coloque os arquivos em
-   assets/images/violet-studio/ (nomes em assets/images/LEIA-ME.md).
-   Se algum arquivo faltar, a ilustração continua no lugar.
+   FOTOS: com usarFotos = true, as fotos saem de
+   assets/images/violet-studio/ (nomes em assets/images/FOTOS.md).
+   Item sem foto (foto: null) ou arquivo que falte: a ilustração continua no lugar.
    ========================================================================== */
 (function () {
   "use strict";
-  const usarFotos = false;
+  const usarFotos = true;
   const PASTA_FOTOS = "../../assets/images/violet-studio/";
 
   const U = AE.util;
@@ -68,7 +68,24 @@
     $("[data-horario-curto]").textContent = r.map((g) => `${g.dias}, ${g.horas}`).join(" · ") || "Horários a definir";
   }
 
-  /* ---------- Serviços ---------- */
+  /* ---------- Serviços ----------
+     Cada tipo de serviço usa uma foto ilustrativa do mesmo tema. Os de pé
+     (pedicure) seguem com a ilustração até haver foto apropriada. */
+  const FOTO_SERVICO = {
+    tradicional: "preparacao", esmalte: "vermelho-classico", gel: "nude-gel", arte: "nail-art-pincel",
+    francesinha: "francesinha-quadrada", alongamento: "amendoada", remocao: "preparacao", decoracao: "perolas-strass",
+  };
+  function fotoServico(arte, grande) {
+    const nome = usarFotos && FOTO_SERVICO[arte];
+    if (!nome) return null;
+    const img = new Image();
+    img.className = "servico__foto";
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = grande ? "eager" : "lazy";
+    img.src = `${PASTA_FOTOS}${nome}${grande ? "" : "-p"}.webp`;
+    return img;
+  }
   let categoria = "Todos";
   function filtrosServicos() {
     const cats = ["Todos", ...d().categorias.filter((c) => d().servicos.some((s) => s.ativo && s.categoria === c))];
@@ -80,7 +97,9 @@
     const lista = d().servicos.filter((s) => s.ativo && (categoria === "Todos" || s.categoria === categoria));
     trocar($("[data-servicos]"), lista.length ? lista.map((s) => {
       const arte = el("span", { class: "servico__arte", "aria-hidden": "true" });
-      arte.innerHTML = VioletArte.servico(s.arte);
+      const foto = fotoServico(s.arte, false);
+      if (foto) { arte.classList.add("tem-foto"); arte.append(foto); }
+      else arte.innerHTML = VioletArte.servico(s.arte);
       return el("li", { class: "servico" },
         arte,
         el("div", { class: "servico__corpo" },
@@ -97,8 +116,12 @@
     if (!s) return;
     const dlg = $("#dlg-servico");
     const arte = el("div", { class: "janela__arte", "aria-hidden": "true" });
-    arte.innerHTML = VioletArte.servico(s.arte, { fundo: "#211D27" });
-    arte.querySelector("svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
+    const foto = fotoServico(s.arte, true);
+    if (foto) { arte.classList.add("tem-foto"); arte.append(foto); }
+    else {
+      arte.innerHTML = VioletArte.servico(s.arte, { fundo: "#211D27" });
+      arte.querySelector("svg").setAttribute("preserveAspectRatio", "xMidYMid slice");
+    }
     const profs = M.habilitadas(d(), s);
     trocar($("[data-servico-detalhe]", dlg),
       el("button", { type: "button", class: "icone-btn janela__fechar", "data-fechar": true, "aria-label": "Fechar" }, icone("x", 20)),
@@ -142,7 +165,8 @@
     const g = visiveis[(i + total) % total];
     const pos = visiveis.indexOf(g);
     const arte = VioletArte.galeria(g.arte);
-    const quadro = el("div", { class: "foto__quadro", role: "img", "aria-label": `Ilustração: ${g.legenda}`, "data-foto": g.foto, style: { background: arte.fundo } });
+    const ehFoto = usarFotos && !!g.foto;
+    const quadro = el("div", { class: "foto__quadro", role: "img", "aria-label": `${ehFoto ? "Foto ilustrativa" : "Ilustração"}: ${g.legenda}`, "data-foto": g.foto, style: { background: arte.fundo } });
     quadro.innerHTML = arte.svg;
     trocar($("[data-foto-ampliada]", dlg),
       el("button", { type: "button", class: "icone-btn janela__fechar", "data-fechar": true, "aria-label": "Fechar" }, icone("x", 20)),
@@ -151,7 +175,7 @@
         el("div", {},
           el("h2", { id: "dlg-foto-titulo", texto: g.titulo }),
           el("p", { texto: g.legenda }),
-          el("p", { class: "foto__nota", texto: `${g.categoria} · ilustração de demonstração · ${pos + 1} de ${total}` })),
+          el("p", { class: "foto__nota", texto: `${g.categoria} · ${ehFoto ? "foto ilustrativa" : "ilustração de demonstração"} · ${pos + 1} de ${total}` })),
         el("div", { class: "foto__nav" },
           el("button", { type: "button", class: "icone-btn", "aria-label": "Anterior", onclick: () => ampliar(pos - 1) }, icone("chevron-left", 20)),
           el("button", { type: "button", class: "icone-btn", "aria-label": "Próxima", onclick: () => ampliar(pos + 1) }, icone("chevron-right", 20)))));

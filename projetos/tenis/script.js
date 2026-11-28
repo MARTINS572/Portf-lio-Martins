@@ -11,7 +11,7 @@
    CONFIGURAÇÕES E PRODUTOS — EDITE AQUI
    ------------------------------------------------------------------------ */
 const CONFIG = {
-  usarFotos: false,               // true depois de colocar a foto do hero em assets/images/tenis/
+  usarFotos: true,                // foto do hero em assets/images/tenis/hero.webp
   quantidadeMaxima: 5,            // por item
   chaveCarrinho: "solado:carrinho",
 };

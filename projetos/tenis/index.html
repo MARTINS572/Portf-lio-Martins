@@ -18,6 +18,11 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="../../assets/js/comum.js"></script>
+  <!-- Efeitos do showroom (abertura, títulos, vitrine) -->
+  <link rel="stylesheet" href="../../assets/fx/fx.css">
+  <link rel="stylesheet" href="../../assets/fx/rolagem.css">
+  <script src="fx-config.js"></script>
+  <script src="../../assets/fx/fx-boot.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -87,7 +92,7 @@
 
     <!-- ===================== HERO: campanha de produto ===================== -->
     <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__palco" data-foto="tenis/hero.jpg" data-alt="Tênis de corrida branco com detalhe verde-limão, fotografado de lado em estúdio" data-foto-prioridade>
+      <div class="hero__palco" data-foto="tenis/hero.webp" data-alt="Par de tênis de cano alto rosa sobre o asfalto, ao entardecer" data-foto-prioridade>
         <div class="arte hero__arte" aria-hidden="true">
           <span class="hero__marca-fundo">SOLADO</span>
           <svg class="hero__tenis" style="--cabedal:#F4F4F2;--sola:#FFFFFF;--detalhe:#C6FF3D"><use href="#tenis-baixo"/></svg>
@@ -98,9 +103,9 @@
         </div>
       </div>
       <div class="container hero__conteudo">
-        <p class="etiqueta">Drop 01 · Runner Vão 01</p>
+        <p class="etiqueta">Drop 01 · Na rua</p>
         <h1 class="hero__titulo" id="hero-titulo">Feito para o asfalto.</h1>
-        <p class="hero__texto">Cabedal em malha, entressola macia e o detalhe em verde-limão. Produto fictício, criado para a demonstração.</p>
+        <p class="hero__texto">Corrida, quadra e casual para quem vive a cidade. Loja e produtos fictícios, criados para a demonstração; foto ilustrativa.</p>
         <div class="hero__botoes">
           <button class="btn btn--limao btn--grande" type="button" data-abrir-produto="runner-vao-01">Ver o Runner Vão 01</button>
           <a class="btn btn--linha btn--grande" href="#loja">Ver todos</a>
@@ -114,7 +119,7 @@
       <div class="container">
         <header class="secao__cabeca" data-reveal>
           <h2 id="lancamentos-titulo">Lançamentos</h2>
-          <p class="etiqueta">Os três modelos mais recentes da vitrine</p>
+          <p class="etiqueta">Os seis modelos mais recentes da vitrine</p>
         </header>
         <!-- Montado pelo script.js com os 3 produtos mais novos -->
         <div class="lancamentos" id="lancamentos-lista"></div>
@@ -178,12 +183,29 @@
       </div>
     </section>
 
+    <!-- ===================== NA RUA: fotos ilustrativas ===================== -->
+    <section class="secao rua" id="na-rua" aria-labelledby="rua-titulo">
+      <div class="container">
+        <header class="secao__cabeca" data-reveal>
+          <h2 id="rua-titulo">Na rua</h2>
+          <p class="etiqueta">Fotos ilustrativas de referência · tênis de outras marcas</p>
+        </header>
+        <ul class="rua__grade">
+          <li class="rua__item rua__item--grande"><img src="../../assets/images/tenis/rua-cano-alto.webp" width="1600" height="1130" loading="lazy" decoding="async" alt="Tênis de cano alto rosa sobre o asfalto"><span>Cano alto</span></li>
+          <li class="rua__item"><img src="../../assets/images/tenis/rua-colorido.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="Tênis de corrida em cinza, lilás e amarelo, com meias brancas"><span>Corrida</span></li>
+          <li class="rua__item"><img src="../../assets/images/tenis/rua-azul.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="Par de tênis azuis de couro com sola branca, sobre um banco de concreto"><span>Clássico de quadra</span></li>
+          <li class="rua__item"><img src="../../assets/images/tenis/rua-branco.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="Tênis branco de cano baixo com meia branca, sobre o asfalto"><span>Branco total</span></li>
+          <li class="rua__item"><img src="../../assets/images/tenis/rua-vermelho.webp" width="1280" height="1600" loading="lazy" decoding="async" alt="Tênis vermelhos encostados em uma parede iluminada pelo sol"><span>Vermelho intenso</span></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ===================== SOBRE A DEMONSTRAÇÃO ===================== -->
     <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container sobre">
         <h2 id="sobre-titulo" data-reveal>Uma loja de verdade na interface. Fictícia no resto.</h2>
         <ul class="sobre__lista" data-reveal>
-          <li><b>Produtos fictícios</b><span>Nomes, preços, cores e tamanhos foram criados para a demonstração. Nenhuma marca real é representada.</span></li>
+          <li><b>Produtos fictícios</b><span>Nomes, preços, cores e tamanhos foram criados para a demonstração. As fotos da seção Na rua são ilustrativas e mostram tênis de outras marcas.</span></li>
           <li><b>Carrinho funcional</b><span>O carrinho soma os itens, altera quantidades e fica salvo neste navegador.</span></li>
           <li><b>Sem pagamento</b><span>Não há processamento financeiro. Em uma loja real, o pedido pode seguir pelo WhatsApp ou por um checkout contratado à parte.</span></li>
         </ul>
@@ -265,5 +287,7 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="../../assets/fx/fx.js" defer></script>
+  <script src="../../assets/fx/rolagem.js" defer></script>
 </body>
 </html>

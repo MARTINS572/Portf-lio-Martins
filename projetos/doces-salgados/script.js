@@ -16,18 +16,20 @@ const CONFIG = {
   // WhatsApp da confeitaria, só números: 55 + DDD + número.
   // Vazio = demonstração (mostra a mensagem em vez de abrir a conversa).
   whatsapp: "",
-  usarFotos: false,                 // true depois de colocar assets/images/doces/hero.jpg
+  usarFotos: true,                  // foto do hero em assets/images/doces/hero.webp
   antecedenciaDias: 2,              // prazo mínimo entre hoje e a data desejada
   diasDeProducao: [2, 3, 4, 5, 6],  // 0 = domingo ... 6 = sábado (aqui: terça a sábado)
   maximoPorItem: 1000,
   chaveEncomenda: "ponto:encomenda",
 };
 
-const CATEGORIAS = { doces: "Doces", salgados: "Salgados", caixas: "Caixas para eventos" };
+const CATEGORIAS = { doces: "Doces", sobremesas: "Sobremesas", salgados: "Salgados", caixas: "Caixas para eventos" };
+const PASTA_FOTOS = "../../assets/images/doces/";
 
 /* Produtos fictícios.
    minimo: menor quantidade aceita · passo: de quanto em quanto aumenta
-   unidade: como o preço é cobrado · desenho: id do símbolo no index.html */
+   unidade: como o preço é cobrado · desenho: id do símbolo no index.html
+   foto: arquivo em assets/images/doces/ (quando existe, aparece no lugar do desenho) */
 const PRODUTOS = [
   // DOCES
   { id: "brigadeiro", categoria: "doces", nome: "Brigadeiro tradicional", preco: 2.5, unidade: "unidade", minimo: 25, passo: 25, desenho: "brigadeiro",
@@ -48,6 +50,29 @@ const PRODUTOS = [
   { id: "bolo-cenoura", categoria: "doces", nome: "Bolo de cenoura com cobertura de chocolate", preco: 85, unidade: "bolo", minimo: 1, passo: 1, desenho: "bolo",
     texto: "Massa fofinha e cobertura de chocolate meio amargo que endurece por cima.",
     tamanho: "1,5 kg, cerca de 15 fatias", contem: "Leite, ovos e glúten", conservacao: "Temperatura ambiente, até 3 dias" },
+
+  // SOBREMESAS (com foto)
+  { id: "panna-cotta", categoria: "sobremesas", nome: "Panna cotta de frutas vermelhas", preco: 14, unidade: "unidade", minimo: 6, passo: 6, desenho: "cupcake", foto: "panna-cotta",
+    texto: "Creme de baunilha firme e calda de frutas vermelhas, finalizada com morango, hortelã e biscoito de chocolate.",
+    tamanho: "Taça de 180 ml", contem: "Leite e glúten (biscoito)", conservacao: "Geladeira, até 2 dias" },
+  { id: "pave-canela", categoria: "sobremesas", nome: "Pavê de canela no copo", preco: 12, unidade: "unidade", minimo: 6, passo: 6, desenho: "cupcake", foto: "pave-canela",
+    texto: "Camadas de creme leve e biscoito umedecido, com canela polvilhada por cima.",
+    tamanho: "Copo de 200 ml", contem: "Leite, ovos e glúten", conservacao: "Geladeira, até 2 dias" },
+  { id: "semifreddo", categoria: "sobremesas", nome: "Semifreddo de pistache e damasco", preco: 18, unidade: "fatia", minimo: 4, passo: 2, desenho: "bolo", foto: "semifreddo",
+    texto: "Creme gelado com pistache e damasco sobre base de pão de ló, servido com calda de frutas vermelhas.",
+    tamanho: "Fatia de cerca de 120 g", contem: "Leite, ovos, glúten e castanhas (pistache)", conservacao: "Congelador; tirar 10 minutos antes de servir" },
+  { id: "trio-mousses", categoria: "sobremesas", nome: "Trio de mousses", preco: 24, unidade: "trio", minimo: 2, passo: 1, desenho: "brownie", foto: "trio-mousses",
+    texto: "Mousse de chocolate, mousse de chocolate com uva e creme com morango e laranja, em mini panelinhas.",
+    tamanho: "3 porções de 60 g", contem: "Leite, ovos e castanhas", conservacao: "Geladeira, até 2 dias" },
+  { id: "potes", categoria: "sobremesas", nome: "Potes de sobremesa sortidos", preco: 15, unidade: "unidade", minimo: 6, passo: 6, desenho: "cupcake", foto: "potes",
+    texto: "Creme com morango e pistache, chocolate com raspas e creme brûlée, sortidos na caixa.",
+    tamanho: "Pote de 150 ml", contem: "Leite, ovos, glúten e castanhas", conservacao: "Geladeira, até 3 dias" },
+  { id: "rocambole", categoria: "sobremesas", nome: "Rocambole de chocolate com chantilly", preco: 72, unidade: "rocambole", minimo: 1, passo: 1, desenho: "bolo", foto: "rocambole",
+    texto: "Massa de chocolate enrolada com chantilly e raspas de chocolate por cima.",
+    tamanho: "Cerca de 1 kg, 12 fatias", contem: "Leite, ovos e glúten", conservacao: "Geladeira, até 3 dias" },
+  { id: "baklava", categoria: "sobremesas", nome: "Baklava de pistache", preco: 6.5, unidade: "unidade", minimo: 12, passo: 12, desenho: "pistache", foto: "baklava",
+    texto: "Massa folhada fininha em camadas, recheio de nozes e cobertura de pistache com calda de mel.",
+    tamanho: "Triângulo de cerca de 40 g", contem: "Leite, glúten e castanhas", conservacao: "Temperatura ambiente, até 5 dias" },
 
   // SALGADOS
   { id: "coxinha", categoria: "salgados", nome: "Coxinha de frango (mini)", preco: 1.1, unidade: "unidade", minimo: 25, passo: 25, desenho: "coxinha",
@@ -97,7 +122,16 @@ const criar = (tag, classe, texto) => {
   return el;
 };
 
-function desenho(p) {
+function desenho(p, pequena) {
+  if (p.foto) {
+    const img = document.createElement("img");
+    img.className = "foto-produto";
+    img.src = `${PASTA_FOTOS}${p.foto}${pequena ? "-p" : ""}.webp`;
+    img.alt = "";
+    img.decoding = "async";
+    img.loading = "lazy";
+    return img;
+  }
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 100 100");
@@ -256,7 +290,7 @@ function montarCardapio() {
       li.dataset.item = p.id;
 
       const arte = criar("div", "item__arte");
-      arte.append(desenho(p));
+      arte.append(desenho(p, true));
 
       const topo = criar("div", "item__topo");
       const pontos = criar("span", "item__pontos");

@@ -796,3 +796,9 @@ a.canal__valor:hover { color: var(--laranja-texto); }
 
 /* Sem JavaScript: as abas não funcionam, então todos os textos aparecem */
 html:not(.js) .sintomas__abas, html:not(.js) .ponto { display: none; }
+
+/* Celular/tablet: sem desfoque atrás da barra (pesa na rolagem); fundo quase sólido */
+@media (hover: none), (pointer: coarse) {
+  :root { --topo-fundo: rgba(17, 19, 24, .98); }
+  :root[data-theme="light"] { --topo-fundo: rgba(245, 246, 248, .98); }
+}

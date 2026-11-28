@@ -101,19 +101,19 @@ window.BLACKCOPPER = (function () {
     return AE.exemplos.gerar(d, { semente: 1977, clientes: CLIENTES_EXEMPLO, intensidade: 0.6 });
   }
 
-  /* ---------- Galeria (ilustrações; cada item pode ganhar uma foto real) ----------
-     A ordem foi pensada para a grade encaixar sem buracos (no computador e no celular). */
+    /* ---------- Galeria (imagens ilustrativas) ----------
+     foto: arquivo em assets/images/black-copper/ (null = mostra a ilustração "arte").
+     Numa barbearia real, troque pelas fotos do próprio espaço e dos cortes,
+     com autorização de quem aparece. A grade usa grid-auto-flow: dense. */
   const GALERIA = [
-    { id: "g1", categoria: "Degradês", titulo: "Degradê baixo", legenda: "Transição curta acima da orelha, com o topo mais longo.", arte: "perfil-degrade", foto: "galeria-1.jpg", tamanho: "alta" },
-    { id: "g2", categoria: "Degradês", titulo: "A escala do degradê", legenda: "Do pente zero ao três: cada faixa é uma altura da máquina.", arte: "escala", foto: "galeria-2.jpg", destaqueCelular: true },
-    { id: "g3", categoria: "Ferramentas", titulo: "Navalha", legenda: "Lâmina descartável trocada a cada cliente.", arte: "navalha", foto: "galeria-3.jpg" },
-    { id: "g5", categoria: "Ambiente", titulo: "Bancada", legenda: "Tesoura, pente e navalha organizados entre um atendimento e outro.", arte: "ferramentas", foto: "galeria-5.jpg", tamanho: "larga" },
-    { id: "g4", categoria: "Barbas", titulo: "Barba alinhada", legenda: "Contorno marcado no pescoço e na bochecha.", arte: "perfil-barba", foto: "galeria-4.jpg", tamanho: "alta" },
-    { id: "g6", categoria: "Cortes", titulo: "Corte na tesoura", legenda: "Tesoura e pente para os cortes com mais comprimento.", arte: "tesoura", foto: "galeria-6.jpg" },
-    { id: "g7", categoria: "Ambiente", titulo: "A cadeira", legenda: "Cadeira reclinável para a toalha quente.", arte: "cadeira", foto: "galeria-7.jpg" },
-    { id: "g9", categoria: "Ferramentas", titulo: "Máquina e pentes", legenda: "Pentes de altura que definem cada faixa do degradê.", arte: "maquina", foto: "galeria-9.jpg", tamanho: "larga" },
-    { id: "g8", categoria: "Produtos", titulo: "Pomadas", legenda: "Acabamento seco ou com brilho, de marca fictícia.", arte: "pomada", foto: "galeria-8.jpg", tamanho: "larga" },
-    { id: "g10", categoria: "Ambiente", titulo: "Espelho e luz", legenda: "Luz frontal para conferir o contorno.", arte: "espelho", foto: "galeria-10.jpg" },
+    { id: "g1", categoria: "Ambiente", titulo: "As cadeiras", legenda: "Cadeiras clássicas de barbeiro, reclináveis para a toalha quente.", arte: "cadeira", foto: "cadeiras.webp", tamanho: "larga" },
+    { id: "g2", categoria: "Ambiente", titulo: "O salão", legenda: "Cadeira de couro e bancada de madeira com luz âmbar.", arte: "cadeira", foto: "salao.webp", tamanho: "alta", destaqueCelular: true },
+    { id: "g3", categoria: "Ferramentas", titulo: "Navalha", legenda: "Navalha, pincel e cuba de espuma sobre a toalha, antes do acabamento.", arte: "navalha", foto: "navalhas.webp" },
+    { id: "g4", categoria: "Ambiente", titulo: "Espelho e luz", legenda: "Espelho com luz quente em cada posto para conferir o contorno.", arte: "espelho", foto: "espelho-luz.webp", tamanho: "larga" },
+    { id: "g5", categoria: "Ferramentas", titulo: "Pentes de altura", legenda: "Os pentes da máquina definem cada faixa do degradê.", arte: "maquina", foto: "pentes.webp" },
+    { id: "g6", categoria: "Produtos", titulo: "Prateleira", legenda: "Pomadas, óleos e tônicos para o acabamento, de marcas fictícias.", arte: "pomada", foto: "prateleira.webp", tamanho: "alta" },
+    { id: "g7", categoria: "Ferramentas", titulo: "Bancada", legenda: "Espanador de pescoço e produtos à mão, entre um atendimento e outro.", arte: "ferramentas", foto: "bancada.webp" },
+    { id: "g8", categoria: "Ambiente", titulo: "Na porta", legenda: "O poste listrado na entrada, sinal clássico de barbearia.", arte: "espelho", foto: "fachada.webp" },
   ];
 
   return { CHAVE, semente, GALERIA };

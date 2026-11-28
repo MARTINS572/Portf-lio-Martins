@@ -15,6 +15,8 @@ window.NX = window.NX || {};
     const e = document.createElement(tag);
     Object.entries(atributos || {}).forEach(([k, v]) => {
       if (v == null || v === false) return;
+      // Links e imagens só com endereço seguro: bloqueia javascript:, vbscript: e data: (fora imagens)
+      if (/^(href|src|action|formaction|xlink:href)$/i.test(k) && /^\s*(javascript|vbscript|data):/i.test(String(v)) && !/^\s*data:image\//i.test(String(v))) return;
       if (k === "class") e.className = v;
       else if (k === "dataset") Object.assign(e.dataset, v);
       else if (k === "style" && typeof v === "object") Object.entries(v).forEach(([prop, val]) => { if (val == null) return; if (prop.startsWith("--")) e.style.setProperty(prop, val); else e.style[prop] = val; });

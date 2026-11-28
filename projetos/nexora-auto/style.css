@@ -1346,3 +1346,9 @@ a.veiculo:hover b { color: var(--acento); }
 .doc__total { padding-top: 3px; border-top: 1.5px solid #111111; font-weight: 800; font-size: 11.5pt; }
 .doc__rodape { margin-top: 18px; padding-top: 8px; border-top: 1px solid #BBBBBB; color: #444444; font-size: 8.5pt; }
 .doc__gerado { margin-top: 4px; color: #777777; }
+
+/* Celular/tablet: sem desfoque atrás da barra (pesa na rolagem); fundo quase sólido */
+@media (hover: none), (pointer: coarse) {
+  .topo { background: color-mix(in srgb, var(--fundo) 97%, transparent); }
+  .nav-inferior { background: var(--superficie); }
+}

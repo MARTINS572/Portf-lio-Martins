@@ -445,7 +445,8 @@ window.NX = window.NX || {};
     }
     function faixaDepois(f, dur) {              // ainda hoje (se der) ou no próximo dia aberto
       if (hHoje) {
-        const a = Math.ceil((minAgora + 60) / 30) * 30;
+        // Nunca antes da abertura (de madrugada, "agora + 1 h" ainda é antes do expediente)
+        const a = Math.max(U.minutos(hHoje.abre), Math.ceil((minAgora + 60) / 30) * 30);
         const b = U.minutos(hHoje.fecha) - dur;
         if (b >= a) { const ini = a + Math.floor((f * (b - a)) / 30) * 30; return { data: HOJE, inicio: U.hhmm(ini), fim: U.hhmm(ini + dur) }; }
       }

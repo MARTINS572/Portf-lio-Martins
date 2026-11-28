@@ -30,6 +30,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <script src="../../assets/js/comum.js"></script>
+  <!-- Efeitos do showroom (abertura, títulos, vitrine) -->
+  <link rel="stylesheet" href="../../assets/fx/fx.css">
+  <link rel="stylesheet" href="../../assets/fx/rolagem.css">
+  <script src="fx-config.js"></script>
+  <script src="../../assets/fx/fx-boot.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -421,16 +426,16 @@
             <p class="sobretitulo">Galeria</p>
             <h2 class="secao__titulo" id="galeria-titulo">Oficina, equipamentos e detalhes</h2>
           </div>
-          <p class="secao__lead">Toque em uma imagem para ampliar. Nesta demonstração as imagens são ilustrações; um site real mostra fotos do próprio centro automotivo.</p>
+          <p class="secao__lead">Toque em uma imagem para ampliar. As imagens desta demonstração são ilustrativas: um site real mostra fotos do próprio centro automotivo.</p>
         </header>
         <ul class="galeria" data-galeria>
-          <li class="galeria__item galeria__item--largo" data-reveal><button class="galeria__botao" type="button" data-legenda="Sedã em estúdio"><img src="img/galeria-estudio.svg" data-slot="galeria-1" width="1200" height="500" loading="lazy" decoding="async" alt="Ilustração de um sedã grafite em um estúdio escuro, desenhado pela luz de recorte"><span class="galeria__legenda">Sedã em estúdio</span></button></li>
+          <li class="galeria__item galeria__item--largo" data-reveal><button class="galeria__botao" type="button" data-legenda="Fachada do centro automotivo"><img src="img/galeria-estudio.svg" data-slot="galeria-1" width="1200" height="500" loading="lazy" decoding="async" alt="Ilustração de um sedã grafite em um estúdio escuro, desenhado pela luz de recorte"><span class="galeria__legenda">Fachada do centro automotivo</span></button></li>
           <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Motor em detalhe"><img src="img/galeria-motor.svg" data-slot="galeria-2" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração de um motor visto de cima, com bobinas, coletor e tampa de óleo laranja"><span class="galeria__legenda">Motor em detalhe</span></button></li>
-          <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Scanner de diagnóstico"><img src="img/galeria-scanner.svg" data-slot="galeria-3" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração de um scanner de diagnóstico mostrando gráficos de leitura do motor"><span class="galeria__legenda">Scanner de diagnóstico</span></button></li>
+          <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Revisão no motor"><img src="img/galeria-scanner.svg" data-slot="galeria-3" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração de um scanner de diagnóstico mostrando gráficos de leitura do motor"><span class="galeria__legenda">Revisão no motor</span></button></li>
           <li class="galeria__item galeria__item--largo" data-reveal><button class="galeria__botao" type="button" data-legenda="Box de manutenção"><img src="img/galeria-box.svg" data-slot="galeria-4" width="1200" height="500" loading="lazy" decoding="async" alt="Ilustração de um box de manutenção com o carro no elevador e um mecânico trabalhando embaixo"><span class="galeria__legenda">Box de manutenção</span></button></li>
           <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Ferramentas organizadas"><img src="img/galeria-ferramentas.svg" data-slot="galeria-5" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração de um painel de ferramentas com chaves organizadas por tamanho, alicate e soquetes"><span class="galeria__legenda">Ferramentas organizadas</span></button></li>
-          <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Farol de LED"><img src="img/galeria-farol.svg" data-slot="galeria-6" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração do farol de LED de um carro moderno, aceso"><span class="galeria__legenda">Farol de LED</span></button></li>
-          <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Roda e pinça de freio"><img src="img/galeria-roda.svg" data-slot="galeria-7" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração de uma roda de liga leve com a pinça de freio laranja aparente"><span class="galeria__legenda">Roda e pinça de freio</span></button></li>
+          <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Por baixo do carro"><img src="img/galeria-farol.svg" data-slot="galeria-6" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração do farol de LED de um carro moderno, aceso"><span class="galeria__legenda">Por baixo do carro</span></button></li>
+          <li class="galeria__item" data-reveal><button class="galeria__botao" type="button" data-legenda="Ferramentas à mão"><img src="img/galeria-roda.svg" data-slot="galeria-7" width="600" height="450" loading="lazy" decoding="async" alt="Ilustração de uma roda de liga leve com a pinça de freio laranja aparente"><span class="galeria__legenda">Ferramentas à mão</span></button></li>
         </ul>
       </div>
     </section>
@@ -721,5 +726,7 @@
   <script src="js/config.js" defer></script>
   <script src="js/orcamento.js" defer></script>
   <script src="js/site.js" defer></script>
+  <script src="../../assets/fx/fx.js" defer></script>
+  <script src="../../assets/fx/rolagem.js" defer></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
    barbeiros, galeria, depoimentos, contato e horários) e liga o
    agendamento.
 
-   FOTOS: troque usarFotos para true e coloque os arquivos em
-   assets/images/black-copper/ (nomes em assets/images/LEIA-ME.md).
-   Se algum arquivo faltar, a ilustração continua no lugar.
+   FOTOS: com usarFotos = true, as fotos saem de
+   assets/images/black-copper/ (nomes em assets/images/FOTOS.md).
+   Item sem foto (foto: null) ou arquivo que falte: a ilustração continua no lugar.
    ========================================================================== */
 (function () {
   "use strict";
-  const usarFotos = false;
+  const usarFotos = true;
   const PASTA_FOTOS = "../../assets/images/black-copper/";
 
   const U = AE.util;
@@ -157,7 +157,8 @@
     const g = visiveis[(i + total) % total];
     const pos = visiveis.indexOf(g);
     const arte = CopperArte.desenho(g.arte);
-    const quadro = el("div", { class: "foto__quadro", role: "img", "aria-label": `Ilustração: ${g.legenda}`, "data-foto": g.foto, style: { background: arte.fundo } });
+    const ehFoto = usarFotos && !!g.foto;
+    const quadro = el("div", { class: "foto__quadro", role: "img", "aria-label": `${ehFoto ? "Imagem ilustrativa" : "Ilustração"}: ${g.legenda}`, "data-foto": g.foto, style: { background: arte.fundo } });
     quadro.innerHTML = arte.svg;
     trocar($("[data-foto-ampliada]", dlg),
       el("button", { type: "button", class: "icone-btn janela__fechar", "data-fechar": true, "aria-label": "Fechar" }, icone("x", 20)),
@@ -166,7 +167,7 @@
         el("div", {},
           el("h2", { id: "dlg-foto-titulo", texto: g.titulo }),
           el("p", { texto: g.legenda }),
-          el("p", { class: "foto__nota", texto: `${g.categoria} · ilustração de demonstração · ${pos + 1} de ${total}` })),
+          el("p", { class: "foto__nota", texto: `${g.categoria} · ${ehFoto ? "imagem ilustrativa" : "ilustração de demonstração"} · ${pos + 1} de ${total}` })),
         el("div", { class: "foto__nav" },
           el("button", { type: "button", class: "icone-btn", "aria-label": "Anterior", onclick: () => ampliar(pos - 1) }, icone("chevron-left", 20)),
           el("button", { type: "button", class: "icone-btn", "aria-label": "Próxima", onclick: () => ampliar(pos + 1) }, icone("chevron-right", 20)))));

@@ -18,6 +18,11 @@
 
   <link rel="stylesheet" href="style.css">
   <script src="../../assets/js/comum.js"></script>
+  <!-- Efeitos do showroom (abertura, títulos, vitrine) -->
+  <link rel="stylesheet" href="../../assets/fx/fx.css">
+  <link rel="stylesheet" href="../../assets/fx/rolagem.css">
+  <script src="fx-config.js"></script>
+  <script src="../../assets/fx/fx-boot.js"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -116,7 +121,7 @@
           </div>
 
           <!-- Composição de peças sobre tecido (flat lay) -->
-          <figure class="flatlay" data-foto="moda/hero.jpg" data-alt="Camiseta preta, calça cinza, boné e meia dobrados sobre um tecido cru" data-foto-prioridade>
+          <figure class="flatlay" data-foto="moda/hero.webp" data-alt="Calça jeans cinza, camiseta branca e bota de camurça dobradas sobre fundo branco" data-foto-prioridade>
             <div class="arte flatlay__arte" aria-hidden="true">
               <svg class="flatlay__peca flatlay__peca--calca" style="--peca:#8A8A85"><use href="#peca-calca"/></svg>
               <svg class="flatlay__peca flatlay__peca--camiseta" style="--peca:#141414;--contorno:#000"><use href="#peca-camiseta"/></svg>
@@ -124,7 +129,7 @@
               <svg class="flatlay__peca flatlay__peca--meia" style="--peca:#EFEBE3"><use href="#peca-meia"/></svg>
               <span class="flatlay__etiqueta">AV-01 · 100% algodão · 240 g/m²</span>
             </div>
-            <figcaption>Ilustração · peças fictícias</figcaption>
+            <figcaption>Foto ilustrativa</figcaption>
           </figure>
         </div>
       </section>
@@ -257,5 +262,7 @@
   </dialog>
 
   <script src="script.js"></script>
+  <script src="../../assets/fx/fx.js" defer></script>
+  <script src="../../assets/fx/rolagem.js" defer></script>
 </body>
 </html>

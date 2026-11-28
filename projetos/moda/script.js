@@ -17,7 +17,7 @@
    CONFIGURAÇÕES E PEÇAS — EDITE AQUI
    ------------------------------------------------------------------------ */
 const CONFIG = {
-  usarFotos: false,            // true depois de colocar assets/images/moda/hero.jpg
+  usarFotos: true,             // foto do hero em assets/images/moda/hero.webp
   quantidadeMaxima: 5,         // por peça (mesma cor e tamanho)
   chaveSacola: "avesso:sacola",
 };

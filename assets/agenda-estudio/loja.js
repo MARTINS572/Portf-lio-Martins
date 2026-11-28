@@ -42,6 +42,7 @@ window.AE = window.AE || {};
         return o && o.versao === VERSAO && Array.isArray(o.reservas) && o.negocio ? o : null;
       } catch (e) { return null; }
     }
+    // Pode lançar erro (modo anônimo, espaço cheio): quem chama trata com try/catch.
     function gravar(obj) { localStorage.setItem(chave, JSON.stringify(obj)); }
 
     function carregar() {
