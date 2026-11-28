@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+
+    <title>Dashboard | Martins Studio</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <p id="carregando" role="status">
+        Verificando acesso...
+    </p>
+
+    <div class="sistema" id="sistema" hidden>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                MAR<span>TINS</span>
+            </div>
+
+            <p class="logo-subtitulo">
+                STUDIO MANAGEMENT
+            </p>
+
+            <nav class="menu">
+
+                <button class="menu-item ativo" data-pagina="dashboard">
+                    Dashboard
+                </button>
+
+                <button class="menu-item" data-pagina="clientes">
+                    Clientes
+                </button>
+
+                <button class="menu-item" data-pagina="servicos">
+                    Serviços
+                </button>
+
+                <button class="menu-item" data-pagina="projetos">
+                    Projetos
+                </button>
+
+                <button class="menu-item" data-pagina="orcamentos">
+                    Orçamentos
+                </button>
+
+                <button class="menu-item" data-pagina="financeiro">
+                    Financeiro
+                </button>
+
+                <button class="menu-item" data-pagina="agenda">
+                    Agendamentos
+                </button>
+
+                <button class="menu-item" data-pagina="configuracoes">
+                    Configurações
+                </button>
+
+            </nav>
+
+            <button id="logout" class="logout">
+                Sair do sistema
+            </button>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="conteudo">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Gerencie seu negócio em um só lugar.</p>
+                </div>
+
+                <div class="perfil">
+                    <span id="usuario"></span>
+                    <span class="avatar">M</span>
+                </div>
+
+            </header>
+
+            <!-- INDICADORES -->
+
+            <section class="indicadores">
+
+                <article class="card">
+                    <p>Total de clientes</p>
+                    <h2 id="total-clientes">--</h2>
+                </article>
+
+                <article class="card">
+                    <p>Projetos ativos</p>
+                    <h2 id="total-projetos">--</h2>
+                </article>
+
+                <article class="card">
+                    <p>Orçamentos pendentes</p>
+                    <h2 id="total-orcamentos">--</h2>
+                </article>
+
+                <article class="card">
+                    <p>Receita total</p>
+                    <h2 id="total-receita">--</h2>
+                </article>
+
+            </section>
+
+            <!-- FINANCEIRO -->
+
+            <section class="painel">
+
+                <h2>Desempenho financeiro</h2>
+
+                <div id="grafico">
+                    Dados financeiros indisponíveis.
+                </div>
+
+            </section>
+
+            <!-- PROJETOS RECENTES -->
+
+            <section class="painel">
+
+                <h2>Projetos recentes</h2>
+
+                <div class="tabela-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Projeto</th>
+                                <th>Cliente</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Entrega</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-projetos">
+                            <tr>
+                                <td colspan="5">
+                                    Aguardando carregamento.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer>
+                Martins Studio © 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="supabase.min.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

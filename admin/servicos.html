@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+
+    <title>Serviços | Martins Studio</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="clientes.css">
+    <link rel="stylesheet" href="servicos.css">
+</head>
+
+<body>
+
+    <p id="carregando" role="status">
+        Verificando acesso...
+    </p>
+
+    <main class="conteudo" id="sistema" hidden>
+
+        <header class="topbar">
+            <div>
+                <h1>Gerenciamento de serviços</h1>
+                <p>Organize seus serviços, preços e prazos.</p>
+            </div>
+
+            <a href="dashboard.html">
+                Voltar ao dashboard
+            </a>
+        </header>
+
+        <!-- INDICADORES -->
+
+        <section class="indicadores">
+
+            <article class="card">
+                <p>Total de serviços</p>
+                <h2 id="total-servicos">--</h2>
+            </article>
+
+            <article class="card">
+                <p>Serviços ativos</p>
+                <h2 id="total-ativos">--</h2>
+            </article>
+
+            <article class="card">
+                <p>Serviços inativos</p>
+                <h2 id="total-inativos">--</h2>
+            </article>
+
+        </section>
+
+        <!-- FORMULÁRIO -->
+
+        <section class="painel">
+
+            <h2 id="titulo-formulario">Cadastrar serviço</h2>
+
+            <form id="form-servico">
+
+                <div class="form-grid">
+
+                    <div class="campo">
+                        <label for="nome">Nome do serviço *</label>
+                        <input type="text" id="nome" required
+                            placeholder="Ex: Website profissional">
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+
+                        <select id="categoria">
+                            <option value="Websites">Websites</option>
+                            <option value="Sistemas">Sistemas</option>
+                            <option value="Landing Pages">Landing Pages</option>
+                            <option value="E-commerce">E-commerce</option>
+                            <option value="Design">Design</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="preco">Preço (R$) *</label>
+                        <input type="number" id="preco"
+                            min="0" step="0.01"
+                            placeholder="0,00" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="prazo">Prazo em dias</label>
+                        <input type="number" id="prazo"
+                            min="0" step="1"
+                            placeholder="Ex: 5">
+                    </div>
+
+                    <div class="campo">
+                        <label for="ativo">Disponibilidade</label>
+
+                        <select id="ativo">
+                            <option value="true">Ativo</option>
+                            <option value="false">Inativo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição do serviço</label>
+                    <textarea id="descricao" rows="4"
+                        placeholder="Descreva o que está incluso no serviço."></textarea>
+                </div>
+
+                <button type="submit" id="salvar">
+                    Salvar serviço
+                </button>
+
+                <button type="button" id="cancelar"
+                    class="btn-editar" hidden>
+                    Cancelar edição
+                </button>
+
+                <p id="mensagem" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- LISTAGEM DE SERVIÇOS -->
+
+        <section class="painel">
+
+            <h2>Meus serviços</h2>
+
+            <input type="search" id="pesquisa"
+                placeholder="Pesquisar serviço..."
+                aria-label="Pesquisar serviço">
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Serviço</th>
+                            <th>Categoria</th>
+                            <th>Preço</th>
+                            <th>Prazo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-servicos"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer>Martins Studio © 2026</footer>
+
+    </main>
+
+    <script src="supabase.min.js"></script>
+    <script src="servicos.js"></script>
+
+</body>
+</html>
