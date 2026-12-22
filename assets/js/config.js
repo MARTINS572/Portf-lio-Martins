@@ -20,7 +20,7 @@
  */
 window.SITE_CONFIG = {
   brand: "Martins | Criação de Sites",
-  region: "Campinas e região — SP",
+  region: "Todo o Brasil",
 
   whatsapp: {
     // Somente números, com código do país (55) e DDD (19).
